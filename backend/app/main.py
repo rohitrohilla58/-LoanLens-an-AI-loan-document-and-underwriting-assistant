@@ -167,11 +167,14 @@ async def upload_document(application_id: str, file: UploadFile = File(...), doc
         duplicate = db.execute("SELECT id,document_type,filename,sha256,page_count,is_scanned FROM documents WHERE application_id=? AND sha256=?", (application_id, digest)).fetchone()
     if duplicate:
         return {**dict(duplicate), "status": "duplicate"}
-    destination.write_bytes(content)
+    created_file = not destination.exists()
+    if created_file:
+        destination.write_bytes(content)
     try:
         extracted_text, page_count, scanned = extract_pdf(destination)
     except Exception as exc:
-        destination.unlink(missing_ok=True)
+        if created_file:
+            destination.unlink(missing_ok=True)
         raise HTTPException(422, {"code": "pdf_parse_failed", "message": "Unable to read this PDF"}) from exc
     fields = extract_fields(extracted_text)
     document_id, timestamp = str(uuid4()), now()
@@ -182,7 +185,8 @@ async def upload_document(application_id: str, file: UploadFile = File(...), doc
                 db.execute("INSERT INTO extracted_fields VALUES(?,?,?,?,?,?,?,?,?)", (str(uuid4()), application_id, document_id, name, json_dump(field["value"]), float(field.get("confidence", .5)), field.get("page", 1), field.get("extractor", "heuristic"), timestamp))
             db.execute("UPDATE applications SET status='uploaded',updated_at=? WHERE id=? AND status NOT IN ('approved','referred','declined')", (timestamp, application_id))
     except Exception:
-        destination.unlink(missing_ok=True)
+        if created_file:
+            destination.unlink(missing_ok=True)
         raise HTTPException(409, {"code": "duplicate_document", "message": "This exact PDF has already been uploaded to the application"})
     audit(application_id, "document.uploaded", {"document_id": document_id, "type": document_type, "sha256": digest, "page_count": page_count, "is_scanned": scanned, "field_count": len(fields)})
     return {"id": document_id, "document_type": document_type, "filename": file.filename, "sha256": digest, "page_count": page_count, "is_scanned": scanned, "extracted_fields": fields}
