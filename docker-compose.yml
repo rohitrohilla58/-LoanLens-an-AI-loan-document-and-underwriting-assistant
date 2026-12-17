@@ -29,6 +29,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_API_KEY: ${API_KEY:-synthetic-demo-key-change-me}
     depends_on:
       api:
         condition: service_healthy
