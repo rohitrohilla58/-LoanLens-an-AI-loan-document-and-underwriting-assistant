@@ -1,0 +1,5 @@
+{
+  "applications_evaluated": 30,
+  "gross_pay_exact_match": 1.0,
+  "note": "Synthetic smoke test only; not the held-out multi-layout benchmark."
+}

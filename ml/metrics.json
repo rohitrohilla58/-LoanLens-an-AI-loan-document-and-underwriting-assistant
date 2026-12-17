@@ -1,0 +1,8 @@
+{
+  "dataset": "synthetic generated toy data",
+  "rows": 1000,
+  "roc_auc": 0.6875974025974027,
+  "pr_auc": 0.6316600825376171,
+  "brier": 0.22530327234227235,
+  "not_for_lending": true
+}
