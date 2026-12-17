@@ -1,5 +1,13 @@
 {
-  "applications_evaluated": 30,
-  "gross_pay_exact_match": 1.0,
-  "note": "Synthetic smoke test only; not the held-out multi-layout benchmark."
+  "split": "test",
+  "applications_evaluated": 6,
+  "field_accuracy_by_document_and_scan_status": {
+    "bank_statement/scanned": {"fields": 6, "exact_match_accuracy": 1.0, "normalized_match_accuracy": 1.0},
+    "bank_statement/text": {"fields": 30, "exact_match_accuracy": 1.0, "normalized_match_accuracy": 1.0},
+    "loan_application_form/text": {"fields": 42, "exact_match_accuracy": 1.0, "normalized_match_accuracy": 1.0},
+    "pay_stub/scanned": {"fields": 16, "exact_match_accuracy": 1.0, "normalized_match_accuracy": 1.0},
+    "pay_stub/text": {"fields": 32, "exact_match_accuracy": 1.0, "normalized_match_accuracy": 1.0}
+  },
+  "defect_detection": {"true_positive": 3, "false_positive": 0, "false_negative": 0, "precision": 1.0, "recall": 1.0},
+  "limitations": "Synthetic-only small held-out split; OCR depends on installed Tesseract; not representative of real lender documents."
 }

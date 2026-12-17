@@ -1,0 +1,12 @@
+{
+  "questions": 40,
+  "corpus_chunks": 3,
+  "corpus_sections": 3,
+  "retrievers": "term overlap, TF-IDF sparse vectors, reciprocal-rank fusion of the two sparse retrievers",
+  "metrics": {
+    "sparse": {"hit_at_1": 0.9, "hit_at_3": 0.975, "hit_at_5": 0.975, "reciprocal_rank": 0.9333},
+    "tfidf": {"hit_at_1": 0.95, "hit_at_3": 0.975, "hit_at_5": 0.975, "reciprocal_rank": 0.9625},
+    "hybrid": {"hit_at_1": 0.9, "hit_at_3": 0.975, "hit_at_5": 0.975, "reciprocal_rank": 0.9375}
+  },
+  "limitations": "No dense sentence-transformer embeddings or pgvector index are used; corpus is three curated source summaries, not the complete Selling Guide."
+}

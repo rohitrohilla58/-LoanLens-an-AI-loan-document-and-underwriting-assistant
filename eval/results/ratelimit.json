@@ -1,0 +1,8 @@
+{
+  "machine": {"platform": "Linux-6.18.64-x86_64-with-glibc2.41", "python": "3.13.5"},
+  "cases": [
+    {"limiter_enabled": false, "requests": 500, "concurrency": 40, "seconds": 0.695, "throughput_rps": 719.8, "p50_ms": 46.85, "p95_ms": 55.781, "p99_ms": 59.079, "status_counts": {"200": 500}},
+    {"limiter_enabled": true, "requests": 500, "concurrency": 40, "seconds": 2.768, "throughput_rps": 180.62, "p50_ms": 212.635, "p95_ms": 301.69, "p99_ms": 304.991, "status_counts": {"200": 500}}
+  ],
+  "note": "In-process ASGI benchmark; SQLite token bucket and local process only, not a production multi-host Redis benchmark."
+}
