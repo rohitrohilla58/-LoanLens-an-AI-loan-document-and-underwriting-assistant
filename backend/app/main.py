@@ -315,8 +315,8 @@ async def ask_guidelines(payload: dict, _: str = Depends(require_api_key)):
     if not results:
         return {"answer": "Not found in the indexed guideline summaries. No answer is inferred.", "citations": []}
     citations = [{"section_id": item["section_id"], "title": item["title"], "page": item.get("page"), "url": item["url"], "snippet": item["text"][:500]} for item in results]
-    answer = await get_provider().answer(question, citations)
     provider = get_provider()
+    answer = await provider.answer(question, citations)
     return {"answer": answer, "citations": citations, "mode": "offline_extractive" if isinstance(provider, OfflineProvider) else "configured_llm_with_retrieved_context"}
 
 @app.post("/api/v1/risk/score")
