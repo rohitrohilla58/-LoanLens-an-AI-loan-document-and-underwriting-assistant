@@ -10,4 +10,4 @@ jobs:
           python-version: '3.11'
       - run: pip install -e '.[dev]'
       - run: python -m pytest -q
-      - run: ruff check backend ml eval data
+      - run: ruff check --select E4,E7,E9,F backend ml eval data
