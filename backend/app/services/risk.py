@@ -1,10 +1,18 @@
-from math import exp
+"""Transparent review-priority indicator; deliberately not a credit probability."""
+from __future__ import annotations
 
 def score_risk(features: dict) -> dict:
-    """Deterministic illustrative signal; not a trained or validated credit model."""
-    dti = float(features.get("back_dti", .4)); ltv = float(features.get("ltv", .8)); credit = float(features.get("credit_score", 700))
-    logit = -2.0 + 4.0 * (dti - .35) + 2.0 * (ltv - .75) - .012 * (credit - 680)
-    probability = 1 / (1 + exp(-max(-20, min(20, logit))))
-    factors = [{"factor":"back_dti","contribution":round(4*(dti-.35),4)},{"factor":"ltv","contribution":round(2*(ltv-.75),4)},{"factor":"credit_score","contribution":round(-.012*(credit-680),4)}]
-    factors.sort(key=lambda x: abs(x["contribution"]), reverse=True)
-    return {"model_version":"rules-demo-1.0","risk_probability":round(probability,4),"top_factors":factors,"disclaimer":"Illustrative heuristic only; not a credit model."}
+    dti = float(features.get("back_dti", 0.0))
+    ltv = float(features.get("ltv", 0.0))
+    credit = int(features.get("credit_score", 700))
+    reserves = float(features.get("reserve_months", 0.0))
+    contributions = [
+        {"factor": "back_dti", "points": max(0.0, (dti - 0.36) * 100)},
+        {"factor": "ltv", "points": max(0.0, (ltv - 0.80) * 60)},
+        {"factor": "credit_score", "points": max(0.0, (680 - credit) * 0.12)},
+        {"factor": "reserves", "points": max(0.0, (2 - reserves) * 5)},
+    ]
+    contributions.sort(key=lambda item: item["points"], reverse=True)
+    index = min(100, round(sum(item["points"] for item in contributions), 1))
+    band = "routine_review" if index < 15 else "enhanced_review" if index < 35 else "priority_review"
+    return {"model_version": "transparent-review-index-1.0", "risk_index": index, "review_band": band, "top_factors": contributions[:3], "disclaimer": "A transparent prioritization aid, not a probability of default, credit score, or lending recommendation."}
