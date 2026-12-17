@@ -1,4 +1,6 @@
 FROM node:22-alpine AS build
+ARG VITE_API_KEY=synthetic-demo-key-change-me
+ENV VITE_API_KEY=$VITE_API_KEY
 WORKDIR /app
 COPY package.json ./
 RUN npm install
