@@ -1,8 +1,6 @@
 {
-  "dataset": "synthetic generated toy data",
-  "rows": 1000,
-  "roc_auc": 0.6875974025974027,
-  "pr_auc": 0.6316600825376171,
-  "brier": 0.22530327234227235,
+  "status": "not_run",
+  "dataset": null,
+  "reason": "The HMDA download was not executed in the authoring environment. Run make data-hmda, make etl-hmda and make train to generate measured metrics.",
   "not_for_lending": true
 }
