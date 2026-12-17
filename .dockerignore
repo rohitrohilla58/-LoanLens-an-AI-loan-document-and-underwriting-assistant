@@ -3,6 +3,10 @@
 __pycache__
 .pytest_cache
 node_modules
-frontend
+dist
 uploads
-*.db
+data/raw
+data/processed
+data/samples
+*.sqlite3
+.env

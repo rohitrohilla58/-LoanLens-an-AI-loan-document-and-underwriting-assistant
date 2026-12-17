@@ -1,10 +1,43 @@
 services:
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      API_KEY: ${API_KEY:-synthetic-demo-key-change-me}
+      LOANLENS_DB_PATH: /app/data/loanlens.sqlite3
+      UPLOAD_DIR: /app/uploads
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_CAPACITY: ${RATE_LIMIT_CAPACITY:-60}
+      RATE_LIMIT_REFILL_PER_SECOND: ${RATE_LIMIT_REFILL_PER_SECOND:-1}
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    volumes:
+      - loanlens_data:/app/data
+      - loanlens_uploads:/app/uploads
     ports: ["8000:8000"]
-    env_file: .env
     healthcheck:
-      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
       interval: 10s
       timeout: 3s
       retries: 5
+      start_period: 10s
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["8080:80"]
+    healthcheck:
+      test: ["CMD","wget","-q","--spider","http://localhost/healthz"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+volumes:
+  loanlens_data:
+  loanlens_uploads:

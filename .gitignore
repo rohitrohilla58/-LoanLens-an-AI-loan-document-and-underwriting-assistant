@@ -4,7 +4,15 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.py[cod]
+*.sqlite3
 *.db
 uploads/
 node_modules/
 dist/
+coverage.xml
+htmlcov/
+data/raw/
+data/processed/
+data/guidelines/
+data/samples/
+models/*.joblib
